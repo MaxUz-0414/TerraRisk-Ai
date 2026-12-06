@@ -28,22 +28,36 @@ jobs:
       - run: cp .env.example .env
       - run: INTERNAL_TOKEN=ci docker compose config -q
 
+  # Deploys to the live DigitalOcean droplet (shared with other sites, 1 GB RAM). See 3-Design/Deployment-Design/Deployment-Design.md.
+  # Switched OFF until the server runs from a Git clone: set the repository variable DEPLOY_ENABLED=true
+  # (Settings > Secrets and variables > Actions > Variables) after section 5 of the Deployment Design is done.
   deploy:
     needs: test
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
+    concurrency: production          # never two deploys at the same time
     steps:
       - uses: appleboy/ssh-action@v1
         with:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
+          command_timeout: 60m       # building nine images on a 1 GB server is slow
           script: |
             set -e
-            cd ~/terrarisk
-            git pull origin main
+            cd ~/terrarisk-repo
+            git pull --ff-only origin main
             cd 4-Implementation
-            # .env on the server must contain INTERNAL_TOKEN (see .env.example); compose refuses to start without it
-            docker compose up -d --build
+            # .env (with COMPOSE_PROJECT_NAME=terrarisk-ms), docker-compose.override.yml (port 127.0.0.1:8081)
+            # and secrets/ exist only on the server, never in Git. Stop if the project name is missing (GAP-12).
+            grep -q '^COMPOSE_PROJECT_NAME=terrarisk-ms' .env
+            # 1 GB RAM: build one image at a time, while the running site stays up
+            for s in web risk satellite report advisory chatbot billing geocode analysis; do docker compose build "$s"; done
+            docker compose up -d
+            # health check: the job fails (red) if the site does not answer within about 2.5 minutes
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8081/healthz/; then docker compose ps; exit 0; fi
+              sleep 5
+            done
             docker compose ps
-            curl --fail --silent --show-error http://127.0.0.1:8081/healthz/ > /dev/null
+            exit 1
