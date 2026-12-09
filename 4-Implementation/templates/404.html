@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page not found · TerraRisk AI{% endblock %}
+{% block content %}
+<div class="mx-auto max-w-xl px-6 py-24 text-center">
+  <p class="text-6xl font-extrabold text-mint-400">404</p>
+  <h1 class="mt-4 text-2xl font-bold">We could not find that page</h1>
+  <p class="mt-2 text-slate-300">The link may be old, or the parcel may have been deleted.</p>
+  <a href="{% url 'landing' %}" class="btn btn-mint mt-8">Back to home</a>
+</div>
+{% endblock %}

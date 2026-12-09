@@ -1,0 +1,17 @@
+/* Map page extras: search suggestions, place name of the drawn area, layer picker. */
+.pf-searchbox { position: absolute; z-index: 600; top: 16px; left: 50%; transform: translateX(-50%); width: min(28rem, calc(100% - 9rem)); }
+.pf-searchbox .pf-search { position: static; transform: none; width: 100%; }
+.pf-results { margin-top: 8px; padding: 6px; max-height: 20rem; overflow-y: auto; list-style: none; background: rgba(5, 11, 20, .94); }
+.pf-results li { padding: 9px 12px; border-radius: 10px; cursor: pointer; display: grid; gap: 1px; }
+.pf-results li:hover, .pf-results li[aria-selected="true"] { background: rgba(74, 222, 128, .14); }
+.pf-results b { font-size: 14px; color: #f1f5f9; }
+.pf-results small { font-size: 12px; color: #94a3b8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-results .pf-none { cursor: default; color: #94a3b8; font-size: 13px; }
+.pf-results .pf-none:hover { background: none; }
+.pf-place { margin-top: 10px; padding: 8px 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #bbf7d0;
+  background: rgba(74, 222, 128, .12); border: 1px solid rgba(74, 222, 128, .3); line-height: 1.4; }
+.pf-place small { display: block; font-weight: 500; color: #94a3b8; font-size: 12px; }
+.pf-tip { background: rgba(5, 11, 20, .88) !important; color: #e2e8f0 !important; border: 1px solid rgba(74, 222, 128, .5) !important; font-weight: 700; border-radius: 8px !important; }
+.pf-tip::before { display: none !important; }
+.pf-source { position: absolute; z-index: 500; left: 16px; bottom: 16px; font-size: 11px; color: #cbd5e1; background: rgba(5, 11, 20, .7); padding: 3px 8px; border-radius: 6px; }
+@media (max-width: 640px) { .pf-searchbox { width: calc(100% - 9rem); } }

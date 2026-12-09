@@ -1,0 +1,96 @@
+{% load risk_tags %}
+<div class="hm">
+  <!-- Greeting -->
+  <section class="hm-hero">
+    <div>
+      <p class="hm-eyebrow">{{ home.persona_label }}</p>
+      <h1>Welcome back, {{ home.name }}</h1>
+      <p class="hm-lead">{% if home.parcel_count %}You have {{ home.parcel_count }} saved assessment{{ home.parcel_count|pluralize }}{% if home.places %} across {{ home.places|length }} place{{ home.places|length|pluralize }}{% endif %}. Pick up where you left off, or look at somewhere new.{% else %}Draw your first piece of land on the map and we will read the satellite data around it, score the risks and tell you what to do.{% endif %}</p>
+      <div class="hm-actions">
+        <a href="{% url 'platform' %}" class="btn btn-mint">Open the map</a>
+        {% if home.last %}<a href="{% url 'dashboard' home.last.pk %}" class="btn btn-ghost">Continue: {{ home.last.display_name|truncatechars:28 }}</a>{% else %}<a href="{% url 'pricing' %}" class="btn btn-ghost">See plans</a>{% endif %}
+      </div>
+    </div>
+    <div class="hm-balance" role="group" aria-label="Your searches">
+      <small>Searches left</small>
+      <strong>{% if user.has_unlimited %}&infin;{% else %}{{ user.free_searches }}{% endif %}</strong>
+      <span>{% if user.has_unlimited %}Unlimited until {{ user.unlimited_until|date:"M j, Y" }}{% else %}one search = one analysis{% endif %}</span>
+      <a href="{% url 'pricing' %}">{% if user.has_unlimited %}Manage plan{% else %}Get more searches{% endif %}</a>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="hm-stats" aria-label="Your numbers">
+    <div class="hm-stat"><small>Saved analyses</small><strong>{{ home.parcel_count }}</strong><span>{% if home.last %}last one {{ home.last.created_at|timesince }} ago{% else %}none yet{% endif %}</span></div>
+    <div class="hm-stat"><small>Average risk score</small><strong>{% if home.average is not None %}{{ home.average }}%{% else %}-{% endif %}</strong>{% if home.average is not None %}<span><i class="hm-dot {{ home.average|risk_label|slugify }}"></i>{{ home.average|risk_label }}</span>{% else %}<span>run an analysis to see it</span>{% endif %}</div>
+    <div class="hm-stat"><small>Places covered</small><strong>{{ home.places|length }}</strong><span>{% if home.countries %}in {{ home.countries }} countr{{ home.countries|pluralize:"y,ies" }}{% else %}named from the map{% endif %}</span></div>
+    <div class="hm-stat"><small>Assessed as</small><strong class="hm-small">{{ home.persona.title }}</strong><span><a href="{% url 'profile' %}">change in profile</a></span></div>
+  </section>
+
+  <div class="hm-grid">
+    <!-- Recent analyses -->
+    <section class="glass hm-card">
+      <div class="hm-card-head"><h2>Recent analyses</h2>{% if home.parcel_count > 4 %}<a href="{% url 'saved' %}">View all {{ home.parcel_count }}</a>{% endif %}</div>
+      {% if home.recent %}
+      <ul class="hm-list">
+        {% for p in home.recent %}
+        <li>
+          <a href="{% url 'dashboard' p.pk %}" class="hm-item">
+            <span class="hm-score {{ p.risk_level }}">{{ p.risk_score }}</span>
+            <span class="hm-item-text"><b>{{ p.display_name }}</b><small>{% if p.place_display %}{{ p.place_display }}{% else %}{{ p.coords_display }}{% endif %} · {{ p.created_at|date:"M j, Y" }}</small></span>
+            <span class="hm-item-level {{ p.risk_level }}">{{ p.risk_score|risk_label }}</span>
+          </a>
+          <a href="{% url 'report' p.pk %}" class="hm-pdf" title="Download the PDF certificate">PDF</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="hm-empty">
+        <ol>
+          <li><b>Search or zoom</b> to your land on the map.</li>
+          <li><b>Draw</b> its boundary or drop a pin.</li>
+          <li><b>Run the AI diagnosis</b>, then download the PDF.</li>
+        </ol>
+        <a href="{% url 'platform' %}" class="btn btn-mint">Start your first analysis</a>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- Right column -->
+    <div class="hm-side">
+      {% if home.riskiest %}
+      <section class="glass hm-card">
+        <div class="hm-card-head"><h2>Needs attention</h2></div>
+        <a href="{% url 'dashboard' home.riskiest.pk %}" class="hm-item">
+          <span class="hm-score {{ home.riskiest.risk_level }}">{{ home.riskiest.risk_score }}</span>
+          <span class="hm-item-text"><b>{{ home.riskiest.display_name }}</b><small>Your highest-risk parcel</small></span>
+        </a>
+        {% if home.safest and home.safest.pk != home.riskiest.pk %}
+        <a href="{% url 'dashboard' home.safest.pk %}" class="hm-item">
+          <span class="hm-score {{ home.safest.risk_level }}">{{ home.safest.risk_score }}</span>
+          <span class="hm-item-text"><b>{{ home.safest.display_name }}</b><small>Your lowest-risk parcel</small></span>
+        </a>
+        {% endif %}
+      </section>
+      {% endif %}
+
+      <section class="glass hm-card hm-persona">
+        <div class="hm-card-head"><h2>Tuned for you</h2></div>
+        <h3>{{ home.persona.headline }}</h3>
+        <p>{{ home.persona.blurb }}</p>
+        <ul>{% for b in home.persona.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      </section>
+
+      <section class="glass hm-card">
+        <div class="hm-card-head"><h2>Shortcuts</h2></div>
+        <div class="hm-links">
+          <a href="{% url 'saved' %}">My saved parcels</a>
+          <a href="{% url 'pricing' %}">Plans &amp; pricing</a>
+          <a href="{% url 'profile' %}">Profile</a>
+          <a href="{% url 'support' %}">Help &amp; support</a>
+          {% if user.is_staff %}<a href="{% url 'admin:index' %}" class="hm-staff">Admin dashboard</a>{% endif %}
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

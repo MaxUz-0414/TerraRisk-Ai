@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% load static risk_tags %}
+{% block title %}{{ parcel.display_name }} · TerraRisk AI{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/results.css' %}?v=3">{% endblock %}
+
+{% block content %}
+<div class="rs">
+  <div class="rs-top">
+    <div>
+      <h1>{{ parcel.display_name }}</h1>
+      <p class="rs-sub">{% if parcel.place_display %}<b class="rs-place">📍 {{ parcel.place_display }}</b> · {% endif %}{{ parcel.coords_display }}{% if parcel.area_ha %}, about {{ parcel.area_ha }} ha{% endif %} · {{ parcel.buffer_km }} km around · assessed {{ parcel.created_at|date:"M j, Y" }} as {{ parcel.get_persona_display|lower }}</p>
+    </div>
+    <div class="rs-actions">
+      <a href="{% url 'saved' %}" class="btn btn-ghost btn-sm">All parcels</a>
+      <a href="{% url 'report' parcel.pk %}" class="btn btn-sky btn-sm">Export PDF Report</a>
+      <a href="{% url 'platform' %}" class="btn btn-mint btn-sm">New analysis</a>
+    </div>
+  </div>
+
+  <!-- 1. The answer -->
+  <section class="glass rs-hero rs-{{ pv.verdict.level }}">
+    <div class="rs-ring" style="--p: {{ parcel.risk_score }}" role="img" aria-label="Risk score {{ parcel.risk_score }} out of 100">
+      <div class="rs-ring-in"><b>{{ parcel.risk_score }}</b><span>{{ parcel.risk_score|risk_label }}</span></div>
+    </div>
+    <div>
+      <p class="rs-ask">{{ pv.question }}</p>
+      <h2 class="rs-verdict">{{ pv.verdict.title }}</h2>
+      <p class="rs-verdict-text">{{ pv.verdict.text }}</p>
+      <div class="rs-headline rs-{{ headline.level }}">
+        <small>{{ headline.label }}</small><strong>{{ headline.value }}</strong><em>{{ headline.note }}</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Satellite -->
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">Your parcel from space</h2>
+    <p class="rs-help">The yellow outline is your boundary. Pick a view.{% if demo_data %} <b style="color:#fbbf24">Demo mode: these pictures are generated illustrations, not real satellite images.</b>{% endif %}</p>
+    <div class="rs-tabs" role="tablist" id="sat-tabs">
+      {% for l in layers %}<button type="button" class="rs-tab" role="tab" data-layer="{{ l.key }}" data-src="{{ l.url }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ l.label }}</button>{% endfor %}
+    </div>
+    <div class="rs-sat">
+      <img id="sat-img" alt="Satellite view of the parcel" loading="lazy">
+      <div class="rs-sat-wait">Loading satellite image…</div>
+    </div>
+    <p class="rs-legend" id="sat-legend"></p>
+  </section>
+
+  <!-- 3. Numbers for this user -->
+  {% if pv.cards %}
+  <section class="rs-section">
+    <h2 class="rs-h2">What matters for you</h2>
+    <div class="rs-cards">
+      {% for c in pv.cards %}
+        <div class="rs-card rs-{{ c.level }}"><small>{{ c.label }}</small><strong>{{ c.value }}</strong><p>{{ c.note }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 4. Why this score -->
+  {% if pv.factors %}
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">Why this score?</h2>
+    <p class="rs-help">Each concern on the same 0–100 scale, biggest first. A small overall score can still hide one big problem.</p>
+    <div class="rs-bars">
+      {% for f in pv.factors %}
+        <div class="rs-bar-row rs-{{ f.level }}">
+          <b>{{ f.label }}</b>
+          <div class="rs-track"><div class="rs-fill" style="width: {{ f.value }}%"></div></div>
+          <span>{{ f.value }}</span>
+          <p class="rs-bar-help">{{ f.help }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 5. Charts -->
+  {% if pv.charts %}
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">How it changed over time</h2>
+    <div class="rs-two">
+      {% for c in pv.charts %}
+        <div>
+          <h3 style="font-weight:700">{% if c == "ndvi" %}Greenness of plants (NDVI){% elif c == "lst" %}Peak summer land temperature (°C){% else %}Rainfall by month (mm){% endif %}</h3>
+          <div class="rs-chart"><canvas id="chart-{{ c }}"></canvas></div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 6. Investor extras -->
+  {% if pv.flags %}
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">Due-diligence flags</h2>
+    <p class="rs-help">What to check before committing money.</p>
+    <div class="rs-table-wrap"><table class="rs-table">
+      <thead><tr><th>Flag</th><th>Evidence</th><th>What to do</th></tr></thead>
+      <tbody>{% for f in pv.flags %}<tr class="rs-{{ f.level }}"><td><span class="rs-dot"></span><b>{{ f.flag }}</b></td><td>{{ f.evidence }}</td><td>{{ f.action }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  {% if scenarios %}
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">What if conditions get worse?</h2>
+    <p class="rs-help">The same model re-run with one change at a time. Current score: {{ parcel.risk_score }}.</p>
+    <div class="rs-table-wrap"><table class="rs-table">
+      <thead><tr><th>Scenario</th><th>New score</th><th>Change</th></tr></thead>
+      <tbody>{% for s in scenarios %}<tr class="rs-{{ s.level }}"><td><b>{{ s.label }}</b><br><span class="rs-help">{{ s.detail }}</span></td><td>{{ s.score }}</td><td class="rs-delta">{% if s.delta > 0 %}+{{ s.delta }}{% else %}{{ s.delta }}{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  {% if others %}
+  <section class="glass rs-pad rs-section">
+    <h2 class="rs-h2">Compare with your other parcels</h2>
+    <div class="rs-table-wrap"><table class="rs-table">
+      <thead><tr><th>Parcel</th><th>Score</th><th>Assessed</th></tr></thead>
+      <tbody>
+        <tr class="rs-{{ parcel.risk_level }}"><td><span class="rs-dot"></span><b>{{ parcel.display_name }} (this one)</b></td><td>{{ parcel.risk_score }}</td><td>{{ parcel.created_at|date:"M j, Y" }}</td></tr>
+        {% for o in others %}<tr class="rs-{{ o.risk_level }}"><td><span class="rs-dot"></span><a href="{% url 'dashboard' o.pk %}">{{ o.display_name }}</a></td><td>{{ o.risk_score }}</td><td>{{ o.created_at|date:"M j, Y" }}</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  <!-- 7. Checklist + AI advice -->
+  <section class="rs-two rs-section">
+    <div class="glass rs-pad">
+      <h2 class="rs-h2">{{ pv.checklist.title }}</h2>
+      <p class="rs-help">{{ pv.checklist.subtitle }}</p>
+      <ul class="rs-list">{% for item in pv.checklist.items %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    <div class="glass rs-pad">
+      <h2 class="rs-h2">AI advisor</h2>
+      <p class="rs-help">Written for {{ parcel.get_persona_display|lower }}s from this parcel's data{% if snap_source %} ({{ snap_source }}){% endif %}.</p>
+      <div class="rs-advice" style="grid-template-columns:1fr">{% for a in parcel.advisory %}<div><b>{{ a.label }}</b>{{ a.text }}</div>{% empty %}<div><b>Advice is missing</b>The advice service was busy when this analysis ran. The scores, charts and checklist on this page are complete. Run the analysis again to get the written advice.</div>{% endfor %}</div>
+    </div>
+  </section>
+
+  <ul class="rs-notes">{% for n in pv.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+</div>
+
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="{% static 'js/dashboard.js' %}?v=4"></script>
+{% endblock %}

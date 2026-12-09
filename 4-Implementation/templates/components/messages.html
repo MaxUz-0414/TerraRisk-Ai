@@ -1,0 +1,5 @@
+{% if messages %}
+<div class="toasts" role="status">
+  {% for message in messages %}<div class="glass toast{% if message.tags == 'error' %} error{% endif %}">{{ message }}</div>{% endfor %}
+</div>
+{% endif %}

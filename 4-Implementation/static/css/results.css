@@ -1,0 +1,93 @@
+/* Results page. Plain CSS (no Tailwind needed), every class starts with rs- */
+.rs { max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.rs a { color: inherit; }
+.rs-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-end; margin-bottom: 1.5rem; }
+.rs-top h1 { font-size: 1.9rem; font-weight: 800; line-height: 1.15; }
+.rs-sub { color: #94a3b8; margin-top: .3rem; font-size: .92rem; }
+.rs-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.rs-h2 { font-size: 1.15rem; font-weight: 800; }
+.rs-help { color: #94a3b8; font-size: .88rem; margin-top: .2rem; }
+.rs-section { margin-top: 1.5rem; }
+.rs-pad { padding: 1.4rem; }
+
+/* level colours */
+.rs-low { --c: #4ade80; --bg: rgba(74, 222, 128, .10); --bd: rgba(74, 222, 128, .35); }
+.rs-medium { --c: #fbbf24; --bg: rgba(251, 191, 36, .10); --bd: rgba(251, 191, 36, .38); }
+.rs-high { --c: #f87171; --bg: rgba(248, 113, 113, .11); --bd: rgba(248, 113, 113, .42); }
+
+/* hero */
+.rs-hero { display: grid; grid-template-columns: 190px 1fr; gap: 1.6rem; align-items: center; padding: 1.6rem; }
+.rs-ring { --p: 0; width: 170px; height: 170px; border-radius: 50%; position: relative; margin: 0 auto;
+  background: conic-gradient(var(--c) calc(var(--p) * 1%), rgba(255, 255, 255, .09) 0); }
+.rs-ring::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: #0a1422; }
+.rs-ring-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.rs-ring-in b { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.rs-ring-in span { color: var(--c); font-weight: 800; margin-top: .25rem; font-size: .95rem; }
+.rs-ask { color: #94a3b8; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; }
+.rs-verdict { font-size: 1.7rem; font-weight: 800; margin: .3rem 0 .5rem; color: var(--c); line-height: 1.2; }
+.rs-verdict-text { color: #e2e8f0; font-size: 1.02rem; line-height: 1.55; }
+.rs-headline { margin-top: 1rem; display: inline-block; border: 1px solid var(--bd); background: var(--bg); border-radius: .9rem; padding: .6rem .9rem; }
+.rs-headline small { display: block; color: #cbd5e1; font-size: .78rem; }
+.rs-headline strong { font-size: 1.25rem; color: var(--c); }
+.rs-headline em { display: block; font-style: normal; color: #cbd5e1; font-size: .8rem; }
+
+/* satellite */
+.rs-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: .9rem 0; }
+.rs-tab { border: 1px solid rgba(255, 255, 255, .2); background: transparent; color: #e2e8f0; border-radius: 9999px; padding: .4rem 1rem; cursor: pointer; font-weight: 700; font-size: .88rem; }
+.rs-tab[aria-selected="true"] { background: #4ade80; color: #04210f; border-color: #4ade80; }
+.rs-sat { position: relative; border-radius: 1rem; overflow: hidden; background: #0a1422; aspect-ratio: 16 / 10; }
+.rs-sat img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rs-sat-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: .95rem; pointer-events: none; }
+.rs-sat img[data-ready="1"] + .rs-sat-wait { display: none; }
+.rs-legend { color: #cbd5e1; font-size: .88rem; margin-top: .7rem; }
+
+/* cards */
+.rs-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; margin-top: .9rem; }
+.rs-card { border: 1px solid var(--bd); background: var(--bg); border-radius: 1rem; padding: 1rem 1.1rem; }
+.rs-card small { color: #cbd5e1; font-size: .82rem; font-weight: 600; }
+.rs-card strong { display: block; font-size: 1.5rem; color: var(--c); margin: .15rem 0; line-height: 1.2; }
+.rs-card p { color: #cbd5e1; font-size: .84rem; line-height: 1.45; }
+
+/* why this score */
+.rs-bars { margin-top: .9rem; display: grid; gap: .8rem; }
+.rs-bar-row { display: grid; grid-template-columns: 140px 1fr 48px; gap: .8rem; align-items: center; }
+.rs-bar-row b { font-size: .92rem; }
+.rs-track { height: 12px; border-radius: 9999px; background: rgba(255, 255, 255, .09); overflow: hidden; }
+.rs-fill { height: 100%; border-radius: 9999px; background: var(--c); }
+.rs-bar-row span { text-align: right; font-weight: 800; color: var(--c); }
+.rs-bar-help { grid-column: 2 / 4; color: #94a3b8; font-size: .8rem; margin-top: -.5rem; }
+
+/* two columns */
+.rs-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.rs-chart { height: 210px; margin-top: .7rem; position: relative; }
+
+/* checklist */
+.rs-list { margin-top: .8rem; display: grid; gap: .6rem; }
+.rs-list li { display: grid; grid-template-columns: 26px 1fr; gap: .6rem; color: #e2e8f0; line-height: 1.45; }
+.rs-list li::before { content: "✓"; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(74, 222, 128, .18); color: #4ade80; font-weight: 800; font-size: .8rem; }
+
+/* tables */
+.rs-table { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .9rem; }
+.rs-table th { text-align: left; color: #94a3b8; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; padding: .5rem .6rem; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.rs-table td { padding: .7rem .6rem; border-bottom: 1px solid rgba(255, 255, 255, .07); vertical-align: top; color: #e2e8f0; }
+.rs-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: .45rem; }
+.rs-delta { font-weight: 800; color: var(--c); white-space: nowrap; }
+.rs-table-wrap { overflow-x: auto; }
+
+/* advisory + notes */
+.rs-advice { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .9rem; margin-top: .9rem; }
+.rs-advice div { border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); border-radius: .9rem; padding: .9rem 1rem; line-height: 1.5; color: #e2e8f0; font-size: .93rem; }
+.rs-advice b { display: block; color: #4ade80; margin-bottom: .2rem; font-size: .85rem; }
+.rs-notes { margin-top: 1.5rem; color: #94a3b8; font-size: .82rem; line-height: 1.6; padding-left: 1rem; }
+.rs-notes li { list-style: disc; margin-bottom: .2rem; }
+
+@media (max-width: 760px) {
+  .rs-hero { grid-template-columns: 1fr; }
+  .rs-two { grid-template-columns: 1fr; }
+  .rs-bar-row { grid-template-columns: 1fr 44px; }
+  .rs-bar-row b { grid-column: 1 / 3; }
+  .rs-bar-help { grid-column: 1 / 3; margin-top: 0; }
+  .rs-top h1 { font-size: 1.5rem; }
+}
+
+.rs-place { color: #86efac; font-weight: 700; }

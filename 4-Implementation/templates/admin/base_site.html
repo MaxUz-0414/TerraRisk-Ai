@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | TerraRisk admin{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-brand.css' %}?v=1">{% endblock %}
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}" class="tr-brand"><span class="tr-mark">TR</span><span class="tr-name">TerraRisk AI</span><small>Admin</small></a></h1>
+{% endblock %}
+{% block nav-global %}{% endblock %}

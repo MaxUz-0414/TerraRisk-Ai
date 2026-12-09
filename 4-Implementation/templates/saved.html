@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}My Saved Parcels · TerraRisk AI{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-[1100px] px-6 py-10">
+  <section class="glass overflow-hidden p-6">
+    <div class="mb-4 flex items-end justify-between">
+      <h1 class="text-2xl font-bold">Saved Land Parcels &amp; Reports</h1>
+      <span class="text-slate-400">{{ parcels|length }} saved assessment{{ parcels|length|pluralize }}</span>
+    </div>
+
+    {% if parcels %}
+    <div class="overflow-x-auto">
+      <table id="parcel-table" class="w-full min-w-[640px] text-left">
+        <thead class="border-b border-white/10 text-slate-400">
+          <tr>
+            <th class="cursor-pointer py-3 pr-4" data-sort="text" scope="col">Parcel nickname</th>
+            <th class="py-3 pr-4" scope="col">Place</th>
+            <th class="cursor-pointer py-3 pr-4" data-sort="num" scope="col">Risk score</th>
+            <th class="cursor-pointer py-3 pr-4" data-sort="text" scope="col">Assessment date</th>
+            <th class="py-3" scope="col"><span class="sr-only">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in parcels %}
+          <tr class="border-b border-white/5 hover:bg-white/5">
+            <td class="py-4 pr-4 font-semibold" data-value="{{ p.nickname|lower }}"><a href="{% url 'dashboard' p.pk %}" class="hover:text-mint-400">{{ p.display_name }}</a></td>
+            <td class="py-4 pr-4 text-slate-300" data-value="">{% if p.place_display %}{{ p.place_display }}{% else %}{{ p.coords_display }}{% endif %}</td>
+            <td class="py-4 pr-4" data-value="{{ p.risk_score }}">{% include "components/risk_pill.html" with score=p.risk_score %}</td>
+            <td class="py-4 pr-4 text-slate-300" data-value="{{ p.created_at|date:'Y-m-d H:i' }}">{{ p.created_at|date:"M j, Y" }}</td>
+            <td class="py-4 text-right">
+              <a href="{% url 'report' p.pk %}" class="mr-4 text-sm font-semibold text-sky-400 hover:text-sky-300">PDF</a>
+              <form method="post" action="{% url 'parcel-delete' p.pk %}" class="inline" onsubmit="return confirm('Delete {{ p.nickname|escapejs }}?')">
+                {% csrf_token %}<button class="text-sm text-slate-400 hover:text-red-400">Delete</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="py-16 text-center">
+        <p class="text-slate-300">No saved parcels yet. Draw your first boundary to run an analysis.</p>
+        <a href="{% url 'platform' %}" class="btn btn-mint mt-5">Open the map</a>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll("#parcel-table th[data-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const idx = th.cellIndex, numeric = th.dataset.sort === "num";
+      const dir = th.dataset.dir === "asc" ? "desc" : "asc";
+      th.dataset.dir = dir;
+      const body = th.closest("table").tBodies[0];
+      [...body.rows].sort((a, b) => {
+        const x = a.cells[idx].dataset.value, y = b.cells[idx].dataset.value;
+        const r = numeric ? x - y : x.localeCompare(y);
+        return dir === "asc" ? r : -r;
+      }).forEach((row) => body.appendChild(row));
+    });
+  });
+</script>
+{% endblock %}
