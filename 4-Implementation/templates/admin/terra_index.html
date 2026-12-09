@@ -1,0 +1,199 @@
+{% extends "admin/index.html" %}
+{% load static i18n risk_tags %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin-dashboard.css' %}?v=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="td" id="td">
+  <header class="td-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p>Everything below is real data from the database and the running services.
+        <span class="td-chip" id="chip-data">{{ terra.mode.data }}</span><span class="td-chip">Services: {{ terra.mode.services }}</span><span class="td-chip" id="chip-advice">Advice: {{ terra.mode.advice }}</span><span class="td-chip">Payments: {{ terra.mode.payments }}</span></p>
+    </div>
+    <nav class="td-jump" aria-label="Jump to">
+      <a href="#overview">Overview</a><a href="#people">People</a><a href="#geo">Sign-in map</a><a href="#places">Places</a><a href="#money">Revenue</a><a href="#services">Services</a><a href="#events">Events</a><a href="#models">Manage data</a>
+    </nav>
+  </header>
+
+  <!-- ===================== Overview ===================== -->
+  <section id="overview" class="td-kpis" aria-label="Key numbers">
+    {% for k in terra.kpis %}
+    <article class="td-kpi {{ k.tone }}">
+      <small>{{ k.label }}</small>
+      <strong>{{ k.value }}{{ k.suffix }}</strong>
+      <span class="td-sub">{{ k.sub }}</span>
+      {% if k.change is not None %}<span class="td-delta {% if k.change > 0 %}up{% elif k.change < 0 %}down{% endif %}">{% if k.change > 0 %}&#9650; +{{ k.change }}%{% elif k.change < 0 %}&#9660; {{ k.change }}%{% else %}&#9644; 0%{% endif %} vs previous 7 days</span>{% endif %}
+      {% if k.spark %}<svg class="td-spark" data-spark="{{ k.spark|join:',' }}" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>{% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <!-- ===================== People ===================== -->
+  <h2 class="td-h2" id="people">People</h2>
+  <div class="td-grid">
+    <article class="td-card span-7">
+      <header><h3>New users per day</h3><p>Last 30 days, by persona group</p><button class="td-tbl" data-table="growth" type="button">Table</button></header>
+      <div class="td-chart" id="chart-growth" role="img" aria-label="Bar chart of new users per day"></div>
+    </article>
+    <article class="td-card span-5">
+      <header><h3>Users by persona</h3><p>{{ terra.personas|length }} persona types in use</p></header>
+      <ul class="td-rank">
+        {% for p in terra.personas %}<li><span class="td-rank-name">{{ p.label }}</span><span class="td-rank-bar"><i style="width: {{ p.share }}%"></i></span><b>{{ p.value }}</b></li>{% empty %}<li class="td-empty">No users yet.</li>{% endfor %}
+      </ul>
+      <h4 class="td-h4">Risk levels of all analyses</h4>
+      <div class="td-donut" id="chart-risk"></div>
+    </article>
+
+    <article class="td-card span-7">
+      <header><h3>Analyses per day</h3><p>Last 30 days, by persona group</p><button class="td-tbl" data-table="analyses" type="button">Table</button></header>
+      <div class="td-chart" id="chart-analyses" role="img" aria-label="Bar chart of analyses per day"></div>
+    </article>
+    <article class="td-card span-5">
+      <header><h3>Sign-ins per day</h3><p>Successful and failed, last 30 days</p><button class="td-tbl" data-table="logins" type="button">Table</button></header>
+      <div class="td-chart" id="chart-logins" role="img" aria-label="Line chart of sign-ins per day"></div>
+    </article>
+
+    <article class="td-card span-12">
+      <header><h3>When people sign in</h3><p>Sign-ins by weekday and hour (UTC), last 28 days. Darker = more.</p></header>
+      <div id="chart-heat" role="img" aria-label="Heat map of sign-ins by weekday and hour"></div>
+    </article>
+  </div>
+
+  <!-- ===================== Where users sign in from ===================== -->
+  <h2 class="td-h2" id="geo">Where users sign in from</h2>
+  <div class="td-grid">
+    <article class="td-card span-7">
+      <header><h3>Sign-in map</h3><p>Circles show cities; bigger circle = more sign-ins. Location comes from the IP address, so it is city-level at best.</p></header>
+      <div class="td-map" id="map-logins"><p class="td-map-note">The map needs an internet connection to load.</p></div>
+      {% if terra.geo.unlocated %}<p class="td-note">{{ terra.geo.unlocated }} sign-in{{ terra.geo.unlocated|pluralize }} had no location (private network or lookup unavailable).</p>{% endif %}
+    </article>
+    <article class="td-card span-5">
+      <header><h3>Top countries</h3><p>By successful sign-ins</p></header>
+      <ul class="td-rank">
+        {% for c in terra.geo.countries %}<li><span class="td-rank-name"><span class="td-flag">{{ c.flag }}</span> {{ c.name }} <em>{{ c.code }}</em></span><span class="td-rank-bar"><i style="width: {{ c.share }}%"></i></span><b>{{ c.logins }}</b><small>{{ c.users }} user{{ c.users|pluralize }}</small></li>
+        {% empty %}<li class="td-empty">No located sign-ins yet. They appear here as soon as people sign in from a public IP address.</li>{% endfor %}
+      </ul>
+    </article>
+    <article class="td-card span-12">
+      <header><h3>Latest sign-ins</h3><p>Who signed in, from where, and with what</p></header>
+      <div class="td-table-wrap"><table class="td-table">
+        <thead><tr><th>When</th><th>User</th><th>Where</th><th>Device</th><th>IP address</th><th>Result</th></tr></thead>
+        <tbody>
+          {% for e in terra.geo.recent %}<tr><td>{{ e.time }}</td><td>{{ e.who }}</td><td><span class="td-flag">{{ e.flag }}</span> {{ e.where }}</td><td>{{ e.device }}</td><td><code>{{ e.ip|default:"-" }}</code></td>
+            <td>{% if e.success %}<span class="td-pill ok">&#10003; Signed in</span>{% else %}<span class="td-pill bad">&#10007; Failed</span>{% endif %}</td></tr>
+          {% empty %}<tr><td colspan="6" class="td-empty">No sign-ins recorded yet.</td></tr>{% endfor %}
+        </tbody>
+      </table></div>
+    </article>
+  </div>
+
+  <!-- ===================== Places ===================== -->
+  <h2 class="td-h2" id="places">Most searched places</h2>
+  <div class="td-grid">
+    <article class="td-card span-4">
+      <header><h3>Most analysed places</h3><p>Places where users ran an analysis</p></header>
+      <ol class="td-top">
+        {% for p in terra.places.analysed %}<li><span class="td-n">{{ forloop.counter }}</span><span class="td-top-name"><span class="td-flag">{{ p.flag }}</span> {{ p.name }}<small>{{ p.country }}</small></span><b>{{ p.count }}</b><span class="td-avg" title="Average risk score">{{ p.avg }}%</span></li>
+        {% empty %}<li class="td-empty">No analysed places yet.</li>{% endfor %}
+      </ol>
+      {% if terra.places.unnamed %}<p class="td-note">{{ terra.places.unnamed }} older parcel{{ terra.places.unnamed|pluralize }} have no place name yet. They get one the first time they are opened.</p>{% endif %}
+    </article>
+    <article class="td-card span-4">
+      <header><h3>Most searched on the map</h3><p>Typed into the map search box · {{ terra.places.searches_total }} total</p></header>
+      <ol class="td-top">
+        {% for p in terra.places.searched %}<li><span class="td-n">{{ forloop.counter }}</span><span class="td-top-name"><span class="td-flag">{{ p.flag }}</span> {{ p.name }}<small>{{ p.users }} user{{ p.users|pluralize }}</small></span><b>{{ p.count }}</b></li>
+        {% empty %}<li class="td-empty">No searches yet.</li>{% endfor %}
+      </ol>
+    </article>
+    <article class="td-card span-4">
+      <header><h3>Countries analysed</h3><p>Share of all analyses</p></header>
+      <ul class="td-rank">
+        {% for c in terra.places.countries %}<li><span class="td-rank-name"><span class="td-flag">{{ c.flag }}</span> {{ c.name }}</span><span class="td-rank-bar"><i style="width: {{ c.share }}%"></i></span><b>{{ c.count }}</b></li>
+        {% empty %}<li class="td-empty">No data yet.</li>{% endfor %}
+      </ul>
+    </article>
+    <article class="td-card span-12">
+      <header><h3>Analysed parcels on the map</h3><p>Colour = risk level (green low, amber moderate, red high)</p></header>
+      <div class="td-map tall" id="map-parcels"><p class="td-map-note">The map needs an internet connection to load.</p></div>
+    </article>
+  </div>
+
+  <!-- ===================== Revenue ===================== -->
+  <h2 class="td-h2" id="money">Revenue and storage</h2>
+  <div class="td-grid">
+    <article class="td-card span-6">
+      <header><h3>Revenue by plan</h3><p>From recorded purchases (checkout is in {{ terra.mode.payments }} mode)</p></header>
+      <ul class="td-rank money">
+        {% for r in terra.revenue %}<li><span class="td-rank-name">{{ r.label }}</span><span class="td-rank-bar"><i style="width: {{ r.share }}%"></i></span><b>${{ r.value|floatformat:2 }}</b><small>{{ r.count }} sold</small></li>
+        {% empty %}<li class="td-empty">No purchases yet.</li>{% endfor %}
+      </ul>
+    </article>
+    <article class="td-card span-6">
+      <header><h3>Reports and storage</h3><p>PDF certificates kept for users</p></header>
+      <dl class="td-facts">
+        <div><dt>PDF reports stored</dt><dd>{{ terra.storage.reports }}</dd></div>
+        <div><dt>Space used</dt><dd>{{ terra.storage.mb }} MB</dd></div>
+        <div><dt>Stored in</dt><dd>{% if terra.storage.azure %}Azure Blob Storage{% else %}Local disk{% endif %}</dd></div>
+        <div><dt>Analyses today</dt><dd>{{ terra.storage.analyses_today }}</dd></div>
+      </dl>
+    </article>
+  </div>
+
+  <!-- ===================== Services ===================== -->
+  <h2 class="td-h2" id="services">Services and server <span class="td-live" id="live-dot" title="Refreshes every 15 seconds">live</span></h2>
+  <div class="td-grid">
+    <article class="td-card span-8">
+      <header><h3>Microservices</h3><p>Each row is a separate service (its own container in production). Click Refresh to check now.</p><button class="td-tbl" id="live-refresh" type="button">Refresh</button></header>
+      <div class="td-table-wrap"><table class="td-table" id="svc-table">
+        <thead><tr><th>Service</th><th>Status</th><th>Answered in</th><th>Requests</th><th>Errors</th><th>Avg time</th><th>Uptime</th><th>Details</th></tr></thead>
+        <tbody><tr><td colspan="8" class="td-empty">Checking the services…</td></tr></tbody>
+      </table></div>
+    </article>
+    <article class="td-card span-4">
+      <header><h3>Server</h3><p>The machine running the website</p></header>
+      <div id="sys" class="td-sys"><p class="td-empty">Loading…</p></div>
+    </article>
+  </div>
+
+  <!-- ===================== Events ===================== -->
+  <h2 class="td-h2" id="events">System events</h2>
+  <div class="td-grid">
+    <article class="td-card span-5">
+      <header><h3>Errors and warnings</h3><p>Last 14 days</p><button class="td-tbl" data-table="events" type="button">Table</button></header>
+      <div class="td-chart" id="chart-events" role="img" aria-label="Bar chart of errors and warnings per day"></div>
+    </article>
+    <article class="td-card span-7">
+      <header><h3>Latest events</h3><p>Problems from the services and the pipeline, newest first <a href="{% url 'admin:analysis_systemevent_changelist' %}">all events</a></p></header>
+      <ul class="td-events">
+        {% for e in terra.events.latest %}<li class="{{ e.level }}"><span class="td-level">{% if e.level == "error" %}&#9888; Error{% elif e.level == "warning" %}&#9888; Warning{% else %}&#8505; Info{% endif %}</span><b>{{ e.source }}</b><span>{{ e.message }}</span><time>{{ e.time }}</time></li>
+        {% empty %}<li class="td-empty">Nothing to report. All quiet.</li>{% endfor %}
+      </ul>
+    </article>
+  </div>
+
+  <!-- ===================== Quick links + Django models ===================== -->
+  <h2 class="td-h2" id="models">Manage data</h2>
+  <div class="td-quick">
+    <a href="{% url 'admin:accounts_user_changelist' %}">Users</a>
+    <a href="{% url 'admin:analysis_parcel_changelist' %}">Parcels</a>
+    <a href="{% url 'admin:accounts_loginevent_changelist' %}">Sign-in log</a>
+    <a href="{% url 'admin:analysis_searchevent_changelist' %}">Search log</a>
+    <a href="{% url 'admin:accounts_purchase_changelist' %}">Purchases</a>
+    <a href="{% url 'admin:analysis_systemevent_changelist' %}">System events</a>
+  </div>
+  <div class="td-models">{{ block.super }}</div>
+</div>
+
+{{ terra|json_script:"td-data" }}
+{% endblock %}
+
+{% block footer %}{{ block.super }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/admin-dashboard.js' %}?v=1"></script>
+{% endblock %}

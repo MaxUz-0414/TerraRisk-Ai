@@ -1,0 +1,36 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TerraRisk AI{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {% if TAILWIND_CDN %}
+    <!-- Development mode (TAILWIND_CDN=True): classes work instantly, no build step. Slower on the map page. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { theme: { extend: {
+        colors: { ink: { 950: "#050b14", 900: "#0a1422", 800: "#101c2e" }, mint: { 300: "#86efac", 400: "#4ade80", 500: "#22c55e" } },
+        fontFamily: { sans: ['"Plus Jakarta Sans"', "system-ui", "sans-serif"] },
+      } } };
+    </script>
+  {% else %}
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+  {% endif %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=3">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% block navbar %}{% include "components/navbar.html" %}{% endblock %}
+  {% include "components/messages.html" %}
+  <main>{% block content %}{% endblock %}</main>
+  {% block footer %}{% include "components/footer.html" %}{% endblock %}
+  {% include "components/chat_widget.html" %}
+  <script src="{% static 'js/chat.js' %}?v=3" defer></script>
+  <script src="{% static 'js/nav.js' %}" defer></script>
+  <script>setTimeout(function () { document.querySelectorAll(".toast").forEach(function (t) { t.remove(); }); }, 7000);</script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Terms of service · TerraRisk AI{% endblock %}
+{% block content %}
+<article class="mx-auto max-w-[760px] px-6 py-14 leading-relaxed text-slate-300">
+  <h1 class="text-4xl font-extrabold text-white">Terms of service</h1>
+  <p class="mt-2 text-sm text-slate-400">TerraRisk AI is a student cloud-computing project.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">1. What the service is</h2>
+  <p class="mt-2">TerraRisk AI estimates climate and flood-type risk for land from satellite-scale data. Results are screening estimates for decision support only.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">2. Not professional advice</h2>
+  <p class="mt-2">Scores, charts, advice and PDF certificates are not an engineering survey, insurance quote or legal document. Confirm important decisions with a qualified local professional.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">3. Your account</h2>
+  <p class="mt-2">You are responsible for keeping your password safe and for the information you enter. Please do not misuse the service or try to overload it.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">4. Plans and payments</h2>
+  <p class="mt-2">Search credits do not expire. The Unlimited plan lasts 30 days. While the site runs in demo mode, checkout does not charge any money.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">5. Availability</h2>
+  <p class="mt-2">The service is provided as is. It may change or be unavailable at times, and results may differ when the data sources change.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">6. Contact</h2>
+  <p class="mt-2">Questions about these terms: <a class="text-mint-400 underline" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,21 @@
+<div id="chat" data-url="{% url 'chat' %}">
+  {% csrf_token %}
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-label="Open the help assistant" aria-expanded="false" aria-controls="chat-panel">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><circle cx="9" cy="12" r=".6" fill="currentColor"/><circle cx="13" cy="12" r=".6" fill="currentColor"/><circle cx="17" cy="12" r=".6" fill="currentColor"/></svg>
+  </button>
+  <section id="chat-panel" class="chat-panel" role="dialog" aria-label="TerraRisk assistant" hidden>
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">TR</span>
+      <div><div class="chat-title">TerraRisk Assistant</div><div class="chat-sub">Online, ask me anything</div></div>
+      <button id="chat-close" class="chat-close" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div id="chat-log" class="chat-log" aria-live="polite"></div>
+    <div id="chat-chips" class="chat-chips"></div>
+    <form id="chat-form" class="chat-form" autocomplete="off">
+      <input id="chat-input" type="text" maxlength="300" placeholder="Type your question…" aria-label="Your question">
+      <button id="chat-send" class="chat-send" type="submit" aria-label="Send message">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+      </button>
+    </form>
+  </section>
+</div>

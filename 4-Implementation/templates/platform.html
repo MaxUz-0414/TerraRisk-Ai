@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Platform · TerraRisk AI{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.css">
+  <link rel="stylesheet" href="{% static 'css/platform.css' %}?v=1">
+{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="pf">
+  <div id="map" class="pf-map"></div>
+
+  <div class="pf-searchbox">
+    <form id="search-form" class="glass pf-search" role="search" autocomplete="off">
+      <label for="search-input" style="position:absolute;left:-9999px">Search for a place</label>
+      <input id="search-input" type="search" placeholder="Search a city, village, river or address" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list">
+      <button>Go</button>
+    </form>
+    <ul id="search-results" class="glass pf-results" role="listbox" hidden></ul>
+  </div>
+
+  <aside class="glass pf-buffer">
+    <label for="buffer">Hazard buffer <span><span id="buffer-value">5</span> km</span></label>
+    <input id="buffer" type="range" min="3" max="5" step="0.5" value="5">
+    <p>How far upstream and around the parcel we look for hazards.</p>
+  </aside>
+
+  <section class="glass pf-run">
+    <h1>Execution</h1>
+    <p id="place-name" class="pf-place" hidden></p>
+    <p id="run-status" class="pf-status">Draw a boundary or drop a pin to begin.</p>
+    <form id="run-form">
+      {% csrf_token %}
+      <label for="nickname" style="position:absolute;left:-9999px">Parcel nickname</label>
+      <input id="nickname" class="pf-input" maxlength="80" placeholder="Parcel nickname (optional)">
+      <button id="run-btn" class="btn btn-mint btn-block" disabled>Run AI Diagnosis</button>
+    </form>
+    <p class="pf-note">
+      {% if user.has_unlimited %}Unlimited plan active.{% else %}{{ user.free_searches }} search{{ user.free_searches|pluralize:"es" }} left.{% endif %}
+      <a href="{% url 'pricing' %}">Get more</a>
+    </p>
+  </section>
+</div>
+
+{{ platform_config|json_script:"platform-config" }}
+{% endblock %}
+
+{% block scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@geoman-io/leaflet-geoman-free@2.17.0/dist/leaflet-geoman.min.js"></script>
+  <script src="{% static 'js/map.js' %}?v=3"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+/* TerraRisk branding for every Django admin page (list pages, forms, login). Only colours and the header. */
+:root {
+  --primary: #166534;
+  --secondary: #14532d;
+  --accent: #4ade80;
+  --primary-fg: #fff;
+  --header-bg: #0b1f14;
+  --header-color: #d1fae5;
+  --header-branding-color: #fff;
+  --header-link-color: #bbf7d0;
+  --breadcrumbs-bg: #14532d;
+  --breadcrumbs-link-fg: #d1fae5;
+  --breadcrumbs-fg: #bbf7d0;
+  --link-fg: #166534;
+  --link-hover-color: #15803d;
+  --button-bg: #166534;
+  --button-hover-bg: #15803d;
+  --default-button-bg: #15803d;
+  --default-button-hover-bg: #166534;
+  --object-tools-bg: #166534;
+  --object-tools-hover-bg: #15803d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #14532d; --secondary: #166534; --accent: #4ade80;
+    --header-bg: #06130c; --breadcrumbs-bg: #0f3a22;
+    --link-fg: #86efac; --link-hover-color: #bbf7d0;
+    --button-bg: #15803d; --button-hover-bg: #16a34a;
+    --object-tools-bg: #15803d; --object-tools-hover-bg: #16a34a;
+  }
+}
+:root[data-theme="dark"] {
+  --primary: #14532d; --secondary: #166534; --accent: #4ade80;
+  --header-bg: #06130c; --breadcrumbs-bg: #0f3a22;
+  --link-fg: #86efac; --link-hover-color: #bbf7d0;
+  --button-bg: #15803d; --button-hover-bg: #16a34a;
+  --object-tools-bg: #15803d; --object-tools-hover-bg: #16a34a;
+}
+#header { border-bottom: 1px solid rgba(74, 222, 128, .25); }
+.tr-brand { display: inline-flex; align-items: center; gap: 10px; color: #fff !important; text-decoration: none; }
+.tr-mark { width: 30px; height: 30px; border-radius: 8px; background: #4ade80; color: #04210f; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.tr-name { font-weight: 600; letter-spacing: -.01em; }
+.tr-brand small { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #04210f; background: #86efac; border-radius: 999px; padding: 2px 8px; }

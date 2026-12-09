@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A farm field with a tractor beside a river at sunset">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081426"/><stop offset=".55" stop-color="#1b4a66"/><stop offset="1" stop-color="#f4b36a"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+<linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d4a"/><stop offset="1" stop-color="#14532d"/></linearGradient>
+<linearGradient id="water" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+<radialGradient id="heat" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ef4444" stop-opacity=".75"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+<clipPath id="fieldclip"><path d="M0 300 L800 300 L800 500 L0 500Z"/></clipPath>
+</defs>
+<rect width="800" height="500" fill="url(#sky)"/>
+<circle cx="560" cy="270" r="120" fill="url(#sun)"/><circle cx="560" cy="270" r="38" fill="#fff1c1"/>
+<path d="M0 300 L90 235 L160 270 L250 205 L340 275 L430 228 L520 285 L610 215 L700 265 L800 230 L800 320 L0 320Z" fill="#17384f"/>
+<path d="M0 318 Q140 270 300 305 T620 292 T800 305 L800 330 L0 330Z" fill="#1f5a45"/>
+<rect x="0" y="300" width="800" height="200" fill="url(#field)"/>
+<g clip-path="url(#fieldclip)">
+<line x1="400" y1="296" x2="-2165" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-2030" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="-1895" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="-1760" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-1625" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="-1490" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="-1355" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-1220" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="-1085" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="-950" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-815" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="-680" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="-545" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-410" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="-275" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="-140" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="-5" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="130" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="265" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="400" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="535" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="670" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="805" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="940" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="1075" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="1210" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="1345" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="1480" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="1615" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="1750" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="1885" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="2020" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="2155" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="2290" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="2425" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="4"/>
+<line x1="400" y1="296" x2="2560" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="2"/>
+<line x1="400" y1="296" x2="2695" y2="520" stroke="#052e16" stroke-opacity=".30" stroke-width="3"/>
+<line x1="400" y1="296" x2="2830" y2="520" stroke="#86efac" stroke-opacity=".30" stroke-width="4"/>
+<path d="M0 310 L800 310" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 323 L800 323" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 346 L800 346" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 379 L800 379" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 422 L800 422" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+<path d="M0 475 L800 475" stroke="#052e16" stroke-opacity=".18" stroke-width="2"/>
+</g>
+<path d="M150 298 C 180 340 120 380 170 420 C 205 450 150 480 120 520 L 40 520 C 90 470 110 440 80 410 C 40 372 105 335 118 298Z" fill="url(#water)" opacity=".95"/>
+<path d="M140 310 C 150 345 120 375 150 410" fill="none" stroke="#e0f2fe" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="250" cy="372" rx="110" ry="46" fill="url(#heat)"/>
+<g transform="translate(250,352)"><path d="M0 0 C-16 -20 -16 -44 0 -44 C16 -44 16 -20 0 0Z" fill="#f8fafc" stroke="#0b1626" stroke-width="2"/><circle cx="0" cy="-30" r="6" fill="#ef4444"/></g>
+<g transform="translate(530,350)">
+<rect x="6" y="40" width="108" height="34" rx="8" fill="#f97316"/>
+<rect x="64" y="8" width="52" height="42" rx="8" fill="#ea580c"/>
+<rect x="72" y="16" width="36" height="24" rx="5" fill="#bae6fd" fill-opacity=".9"/>
+<rect x="60" y="2" width="62" height="8" rx="4" fill="#7c2d12"/>
+<rect x="14" y="14" width="8" height="30" rx="3" fill="#475569"/>
+<rect x="6" y="40" width="108" height="8" fill="#fdba74" fill-opacity=".5"/>
+<circle cx="92" cy="82" r="34" fill="#0f172a"/><circle cx="92" cy="82" r="22" fill="#1e293b"/><circle cx="92" cy="82" r="9" fill="#f97316"/>
+<circle cx="26" cy="90" r="20" fill="#0f172a"/><circle cx="26" cy="90" r="12" fill="#1e293b"/><circle cx="26" cy="90" r="5" fill="#f97316"/>
+</g>
+<g transform="translate(24,24)"><rect width="236" height="62" rx="16" fill="#0b1626" fill-opacity=".82" stroke="#ffffff" stroke-opacity=".2"/><circle cx="26" cy="31" r="8" fill="#4ade80"/><text x="46" y="26" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="14" fill="#a8b6c9">NDVI vegetation</text><text x="46" y="49" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f8fafc">0.62  (+4.1%)</text></g>
+<g transform="translate(560,24)"><rect width="216" height="62" rx="16" fill="#0b1626" fill-opacity=".82" stroke="#ffffff" stroke-opacity=".2"/><circle cx="26" cy="31" r="8" fill="#f59e0b"/><text x="46" y="26" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="14" fill="#a8b6c9">Flash-flood risk</text><text x="46" y="49" font-family="Plus Jakarta Sans, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f8fafc">Moderate</text></g>
+</svg>

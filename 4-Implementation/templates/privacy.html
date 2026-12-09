@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Privacy policy · TerraRisk AI{% endblock %}
+{% block content %}
+<article class="mx-auto max-w-[760px] px-6 py-14 leading-relaxed text-slate-300">
+  <h1 class="text-4xl font-extrabold text-white">Privacy policy</h1>
+  <p class="mt-2 text-sm text-slate-400">TerraRisk AI is a student cloud-computing project. This page explains what we keep.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">What we store</h2>
+  <ul class="mt-2 list-disc space-y-1 pl-6">
+    <li>Your name, email address and chosen persona.</li>
+    <li>The parcels you analyse (their shape, location, results and any PDF report you create).</li>
+    <li>Your plan purchases and remaining searches.</li>
+    <li>Technical error messages, and chatbot questions the assistant could not answer, so we can fix and improve the service.</li>
+  </ul>
+  <h2 class="mt-8 text-xl font-bold text-white">Who can see it</h2>
+  <p class="mt-2">Your parcels are shown only to your account. Project administrators can access stored data when they operate and maintain the service. We do not sell your data.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">Third-party services</h2>
+  <p class="mt-2">Map pictures load from online map providers, satellite data comes through Google Earth Engine, and advice or chatbot answers may use an AI language model. Place searches on the map are sent to OpenStreetMap Nominatim.</p>
+  <h2 class="mt-8 text-xl font-bold text-white">Your choices</h2>
+  <p class="mt-2">You can delete any parcel yourself on My Saved Parcels. To delete your whole account, email <a class="text-mint-400 underline" href="mailto:{{ SITE.email }}">{{ SITE.email }}</a> from your registered address.</p>
+</article>
+{% endblock %}
