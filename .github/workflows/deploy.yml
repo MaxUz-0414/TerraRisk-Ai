@@ -1,0 +1,63 @@
+name: CI/CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 4-Implementation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 4-Implementation/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      # 1. each microservice on its own (services/tests): scoring, satellite, advice, PDF, billing, geocode, chatbot, orchestrator
+      - run: python -m unittest discover -s services/tests -t services -v
+      # 2. the website with the services running in-process (pages, billing flow, admin dashboard, ...)
+      - run: python manage.py test
+      # 3. the migrations must be up to date
+      - run: python manage.py makemigrations --check --dry-run
+      # 4. the compose file must be valid (compose refuses to read it when the env_file .env is missing, so use the example)
+      - run: cp .env.example .env
+      - run: INTERNAL_TOKEN=ci docker compose config -q
+
+  # Deploys to the live DigitalOcean droplet (shared with other sites, 1 GB RAM). See 3-Design/Deployment-Design/Deployment-Design.md.
+  # Switched OFF until the server runs from a Git clone: set the repository variable DEPLOY_ENABLED=true
+  # (Settings > Secrets and variables > Actions > Variables) after section 5 of the Deployment Design is done.
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    concurrency: production          # never two deploys at the same time
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          command_timeout: 60m       # building nine images on a 1 GB server is slow
+          script: |
+            set -e
+            cd ~/terrarisk-repo
+            git pull --ff-only origin main
+            cd 4-Implementation
+            # .env (with COMPOSE_PROJECT_NAME=terrarisk-ms), docker-compose.override.yml (port 127.0.0.1:8081)
+            # and secrets/ exist only on the server, never in Git. Stop if the project name is missing (GAP-12).
+            grep -q '^COMPOSE_PROJECT_NAME=terrarisk-ms' .env
+            # 1 GB RAM: build one image at a time, while the running site stays up
+            for s in web risk satellite report advisory chatbot billing geocode analysis; do docker compose build "$s"; done
+            docker compose up -d
+            # health check: the job fails (red) if the site does not answer within about 2.5 minutes
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:8081/healthz/; then docker compose ps; exit 0; fi
+              sleep 5
+            done
+            docker compose ps
+            exit 1
